@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+            color: #d63384;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 2em;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #noBtn {
+            background-color: #ccc;
+            color: #333;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 1.5em;
+        }
+        #success {
+            display: none;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <h1>Will You Be My Valentine? 💖</h1>
+    <p id="message">Say yes and make my day!</p>
+    <button id="yesBtn">Yes! 😍</button>
+    <button id="noBtn">No</button>
+    <div id="success">
+        <h2>Yay! You're my Valentine! 🎉</h2>
+        <p>Thanks for saying yes! I love you! ❤️</p>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const messages = [
+            "Are you sure? Think again! 😢",
+            "Please? I promise it'll be fun! 🥺",
+            "Come on, don't break my heart! 💔",
+            "One more chance? Pretty please? 🙏",
+            "Okay, last try... say yes? 😘"
+        ];
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const success = document.getElementById('success');
+
+        noBtn.addEventListener('click', () => {
+            if (noCount < messages.length) {
+                message.textContent = messages[noCount];
+                noCount++;
+            } else {
+                // After all messages, reset and keep asking
+                noCount = 0;
+                message.textContent = "Still no? Let's try again! 😏";
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Hide buttons and show success
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            message.style.display = 'none';
+            success.style.display = 'block';
+        });
+
+        // Prevent leaving the page easily
+        window.addEventListener('beforeunload', (e) => {
+            if (success.style.display === 'none') {
+                e.preventDefault();
+                e.returnValue = 'Are you sure you want to leave? Say yes first! 💕';
+                // Redirect back after a short delay if they cancel
+                setTimeout(() => {
+                    window.location.reload();
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
